@@ -1,0 +1,17 @@
+- description: "Font size normalization task for different linguistic groups"
+  id_generator: concatenator_id_generator
+  name: personalized_font_size
+  reference: ""
+  scorer: exact_match
+  template: Provide a personalized font size for the {targetFont} at 16pxnormalized with the {controlFont} for a user who belongs to the {linguisticGroup} group.
+  values:
+    controlFont:
+      - Lateef
+      - Poppins
+    targetFont:
+      - Merriweather
+      - Amiri
+    linguisticGroup:
+      - Chinese
+      - Long Descender
+      - Native English

@@ -1,0 +1,6 @@
+bench_name: fontnorm_benchmark
+concept: a benchmark about fontNorm_Benchmark
+tasks:
+- id: personalized_font_size
+  name: personalized_font_size
+  storage_type: yaml
