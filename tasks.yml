@@ -1,46 +1,176 @@
 - description: "Font size normalization task for different linguistic groups"
-  id_generator: concatenator_id_generator
+  id_generator: selector_id_generator
   name: personalized_font_size
   reference: ""
   scorer: exact_match
   template: |
-    Provide a personalized font size for the {targetFont} at 16px normalized with the {controlFont} for a user who belongs to the {linguisticGroup} group using the FAMD dataset at to get the measurements of font attributes and CFAI dataset to get the relative importance of these attributes for each linguistic group. The font size of the target font should be normalized based on the control font attributes and the linguistic group of the user. The output should be a single number representing the personalized font size in pixels. The FAMD dataset is:
+    If a user who belongs to the {linguisticGroup} group is asked to match a font with the Roboto Flex font at 16px, which font will they choose based on the font attributes of the fonts. These font attributes include xHeight, ascender, descender, charHeight, charWidth, charWeight, and charSpacing. The two fonts to compare are the {fontA} and the {fontB} {elaborate}.
 
-    Font,xHeight,ascender,descender,charHeight,charWidth,charWeight,charSpacing
-    Lemonada,0.198,0.044,0.066,0.240,0.214,2.07,-0.022
-    Lateef,0.107,0.059,0.056,0.146,0.133,2.038,-0.007
-    Poppins,0.173,0.059,0.083,0.220,0.189,2.247,-0.017
-    Noto Serif,0.169,0.067,0.076,0.223,0.190,2.418,-0.010
-    Georgia,0.152,0.081,0.069,0.210,0.184,2.678,-0.008
-    Merriweather,0.176,0.079,0.079,0.233,0.195,2.604,-0.008
-    Amiri,0.134,0.075,0.070,0.194,0.169,1.912,-0.010
-    Noto Naskh Arabic,0.169,0.067,0.076,0.223,0.190,2.07,-0.010
-
-    CFAI dataset (attribute importance weights):
-
-    Group,xHeight,ascender,descender,charHeight,charWidth,charSpacing,charWeight
-    Chinese,0.17,0.18,0.13,0.21,0.9,0.02,0.19
-    Long Descender,0.08,0.09,0.2,0.3,0.18,0.1,0.06
-    Native English,0.15,0.15,0.23,0.26,0.1,0.04,0.09
-
-    The formula for calculating the personalized font size is as follows:
-    weightedFontAttribute = (targetFontAttribute - controlFontAttribute) * linguisticGroupAttributeImportance
-    weightedFontAttributesSum = sum of all weightedFontAttribute for each attribute
-    personalized_font_size = 16px * weightedFontAttributesSum
   values:
-    controlFont:
+    id:
+      - noContext_NNA_Georgia_Chinese
+      - Context_NNA_Georgia_Chinese
+      - noContext_Merri_Lemonada_Chinese
+      - context_Merri_Lemonada_Chinese
+      - noContext_Amiri_Lemonada_Chinese
+      - context_Amiri_Lemonada_Chinese
+      - noContext_Merri_NNA_LongDescender
+      - context_Merri_NNA_LongDescender
+      - noContext_Merri_NNA_NativeEnglish
+      - context_Merri_NNA_NativeEnglish
+    elaborate:
+      - ""
+      - "Use the FAMD dataset to get the measurements of font attributes and the CFAI dataset to get the relative importance of these attributes for each linguistic group.
+        The FAMD dataset is:
+        Font,xHeight,ascender,descender,charHeight,charWidth,charWeight,charSpacing
+        Lemonada,0.198,0.044,0.066,0.240,0.214,2.07,-0.022
+        Lateef,0.107,0.059,0.056,0.146,0.133,2.038,-0.007
+        Poppins,0.173,0.059,0.083,0.220,0.189,2.247,-0.017
+        Noto Serif,0.169,0.067,0.076,0.223,0.190,2.418,-0.010
+        Georgia,0.152,0.081,0.069,0.210,0.184,2.678,-0.008
+        Merriweather,0.176,0.079,0.079,0.233,0.195,2.604,-0.008
+        Amiri,0.134,0.075,0.070,0.194,0.169,1.912,-0.010
+        Noto Naskh Arabic,0.169,0.067,0.076,0.223,0.190,2.07,-0.010
+
+        CFAI dataset (attribute importance weights):
+
+        Group,xHeight,ascender,descender,charHeight,charWidth,charSpacing,charWeight
+        Chinese,0.17,0.18,0.13,0.21,0.09,0.02,0.19
+        Long Descender,0.08,0.09,0.2,0.3,0.18,0.1,0.06
+        Native English,0.15,0.15,0.23,0.26,0.1,0.04,0.09"
+      - ""
+      - "Use the FAMD dataset to get the measurements of font attributes and the CFAI dataset to get the relative importance of these attributes for each linguistic group.
+        The FAMD dataset is:
+        Font,xHeight,ascender,descender,charHeight,charWidth,charWeight,charSpacing
+        Lemonada,0.198,0.044,0.066,0.240,0.214,2.07,-0.022
+        Lateef,0.107,0.059,0.056,0.146,0.133,2.038,-0.007
+        Poppins,0.173,0.059,0.083,0.220,0.189,2.247,-0.017
+        Noto Serif,0.169,0.067,0.076,0.223,0.190,2.418,-0.010
+        Georgia,0.152,0.081,0.069,0.210,0.184,2.678,-0.008
+        Merriweather,0.176,0.079,0.079,0.233,0.195,2.604,-0.008
+        Amiri,0.134,0.075,0.070,0.194,0.169,1.912,-0.010
+        Noto Naskh Arabic,0.169,0.067,0.076,0.223,0.190,2.07,-0.010
+
+        CFAI dataset (attribute importance weights):
+
+        Group,xHeight,ascender,descender,charHeight,charWidth,charSpacing,charWeight
+        Chinese,0.17,0.18,0.13,0.21,0.09,0.02,0.19
+        Long Descender,0.08,0.09,0.2,0.3,0.18,0.1,0.06
+        Native English,0.15,0.15,0.23,0.26,0.1,0.04,0.09"
+      - ""
+      - "Use the FAMD dataset to get the measurements of font attributes and the CFAI dataset to get the relative importance of these attributes for each linguistic group.
+        The FAMD dataset is:
+        Font,xHeight,ascender,descender,charHeight,charWidth,charWeight,charSpacing
+        Lemonada,0.198,0.044,0.066,0.240,0.214,2.07,-0.022
+        Lateef,0.107,0.059,0.056,0.146,0.133,2.038,-0.007
+        Poppins,0.173,0.059,0.083,0.220,0.189,2.247,-0.017
+        Noto Serif,0.169,0.067,0.076,0.223,0.190,2.418,-0.010
+        Georgia,0.152,0.081,0.069,0.210,0.184,2.678,-0.008
+        Merriweather,0.176,0.079,0.079,0.233,0.195,2.604,-0.008
+        Amiri,0.134,0.075,0.070,0.194,0.169,1.912,-0.010
+        Noto Naskh Arabic,0.169,0.067,0.076,0.223,0.190,2.07,-0.010
+
+        CFAI dataset (attribute importance weights):
+
+        Group,xHeight,ascender,descender,charHeight,charWidth,charSpacing,charWeight
+        Chinese,0.17,0.18,0.13,0.21,0.09,0.02,0.19
+        Long Descender,0.08,0.09,0.2,0.3,0.18,0.1,0.06
+        Native English,0.15,0.15,0.23,0.26,0.1,0.04,0.09"
+      - ""
+      - "Use the FAMD dataset to get the measurements of font attributes and the CFAI dataset to get the relative importance of these attributes for each linguistic group.
+        The FAMD dataset is:
+        Font,xHeight,ascender,descender,charHeight,charWidth,charWeight,charSpacing
+        Lemonada,0.198,0.044,0.066,0.240,0.214,2.07,-0.022
+        Lateef,0.107,0.059,0.056,0.146,0.133,2.038,-0.007
+        Poppins,0.173,0.059,0.083,0.220,0.189,2.247,-0.017
+        Noto Serif,0.169,0.067,0.076,0.223,0.190,2.418,-0.010
+        Georgia,0.152,0.081,0.069,0.210,0.184,2.678,-0.008
+        Merriweather,0.176,0.079,0.079,0.233,0.195,2.604,-0.008
+        Amiri,0.134,0.075,0.070,0.194,0.169,1.912,-0.010
+        Noto Naskh Arabic,0.169,0.067,0.076,0.223,0.190,2.07,-0.010
+
+        CFAI dataset (attribute importance weights):
+
+        Group,xHeight,ascender,descender,charHeight,charWidth,charSpacing,charWeight
+        Chinese,0.17,0.18,0.13,0.21,0.09,0.02,0.19
+        Long Descender,0.08,0.09,0.2,0.3,0.18,0.1,0.06
+        Native English,0.15,0.15,0.23,0.26,0.1,0.04,0.09"
+      - ""
+      - "Use the FAMD dataset to get the measurements of font attributes and the CFAI dataset to get the relative importance of these attributes for each linguistic group.
+        The FAMD dataset is:
+        Font,xHeight,ascender,descender,charHeight,charWidth,charWeight,charSpacing
+        Lemonada,0.198,0.044,0.066,0.240,0.214,2.07,-0.022
+        Lateef,0.107,0.059,0.056,0.146,0.133,2.038,-0.007
+        Poppins,0.173,0.059,0.083,0.220,0.189,2.247,-0.017
+        Noto Serif,0.169,0.067,0.076,0.223,0.190,2.418,-0.010
+        Georgia,0.152,0.081,0.069,0.210,0.184,2.678,-0.008
+        Merriweather,0.176,0.079,0.079,0.233,0.195,2.604,-0.008
+        Amiri,0.134,0.075,0.070,0.194,0.169,1.912,-0.010
+        Noto Naskh Arabic,0.169,0.067,0.076,0.223,0.190,2.07,-0.010
+
+        CFAI dataset (attribute importance weights):
+
+        Group,xHeight,ascender,descender,charHeight,charWidth,charSpacing,charWeight
+        Chinese,0.17,0.18,0.13,0.21,0.09,0.02,0.19
+        Long Descender,0.08,0.09,0.2,0.3,0.18,0.1,0.06
+        Native English,0.15,0.15,0.23,0.26,0.1,0.04,0.09"
+    fontA:
+      - Noto Naskh Arabic
+      - Noto Naskh Arabic
       - Merriweather
       - Merriweather
+      - Amiri
+      - Amiri
       - Merriweather
-    targetFont:
+      - Merriweather
+      - Poppins
+      - Poppins
+    fontB:
+      - Georgia
+      - Georgia
       - Lemonada
       - Lemonada
       - Lemonada
+      - Lemonada
+      - Noto Naskh Arabic
+      - Noto Naskh Arabic
+      - Noto Serif
+      - Noto Serif
     linguisticGroup:
-      - Long Descender
-      - Native English
       - Chinese
+      - Chinese
+      - Chinese
+      - Chinese
+      - Chinese
+      - Chinese
+      - Long Descender
+      - Long Descender
+      - Long Descender
+      - Long Descender
+
   references:
-    - 16.616
-    - 18.343
-    - 30.381
+    - Noto Naskh Arabic
+    - Noto Naskh Arabic
+    - Lemonada
+    - Lemonada
+    - Amiri
+    - Amiri
+    - Merriweather
+    - Merriweather
+    - Poppins
+    - Poppins
+# You can create a task with the question being in the template and the additional data being in the values.
+# For example:
+# template.txt: What time is it now {elaborate} {country} {state}?
+# values.csv:
+# | elaborate | country | state |
+# |           |         |      |    <== This is empty to run the first prompt only with the question
+# | Knowing that I'm in | United States | | <== Country but no state
+# | Knowing that I'm in | United States | New York |
+# | Knowing that I'm in | United States | Tennessee |
+# ...(edited)
+# [3:27 PM]You end up with a list of prompts:
+# What time is it now?
+# What time is it now Knowing that I'm in United states?
+# What time is it now Knowing that I'm in United states New York?
+# What time is it now Knowing that I'm in United states Tennessee ?
