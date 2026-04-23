@@ -2,129 +2,232 @@
   id_generator: selector_id_generator
   name: personalized_font_size
   reference: ""
-  scorer: exact_match
+  scorer: evaluate_llm_response
   template: |
-    If a user who belongs to the {linguisticGroup} group is asked to match a font with the Roboto Flex font at 16px, which font will they choose based on the font attributes of the fonts. These font attributes include xHeight, ascender, descender, charHeight, charWidth, charWeight, and charSpacing. The two fonts to compare are the {fontA} and the {fontB} {elaborate}.
+    If a user who belongs to the {linguisticGroup} group is asked to match a font with the Roboto Flex font at 16px, which font {fontA} or {fontB} will they choose based on the font attributes of the fonts?
+    These font attributes include: xHeight, ascender, descender, charHeight, charWidth, charWeight, and charSpacing. 
+    The two fonts to compare are the {fontA} and the {fontB} {elaborate}.
 
   values:
     id:
       - noContext_NNA_Georgia_Chinese
-      - Context_NNA_Georgia_Chinese
+      - context_NNA_Georgia_Chinese
       - noContext_Merri_Lemonada_Chinese
       - context_Merri_Lemonada_Chinese
+      - noContext_Merri_Lemonada_LongDescender
+      - context_Merri_Lemonada_LongDescender
+      - noContext_Merri_Lemonada_English
+      - context_Merri_Lemonada_English
       - noContext_Amiri_Lemonada_Chinese
       - context_Amiri_Lemonada_Chinese
       - noContext_Merri_NNA_LongDescender
       - context_Merri_NNA_LongDescender
-      - noContext_Merri_NNA_NativeEnglish
-      - context_Merri_NNA_NativeEnglish
+      - noContext_Poppins_NotoSerif_LongDescender
+      - context_Poppins_NotoSerif_LongDescender
+      - noContext_Lemonada_Amiri_LongDescender
+      - context_Lemonada_Amiri_LongDescender
+      - noContext_Lemonada_Amiri_English
+      - context_Lemonada_Amiri_English
     elaborate:
       - ""
-      - "Use the FAMD dataset to get the measurements of font attributes and the CFAI dataset to get the relative importance of these attributes for each linguistic group.
+      - "Use the FAMD dataset and CFAI dataset to answer the question. FAMD dataset has the measurements of font attributes and the CFAI dataset has the relative importance of these attributes for each linguistic group.
         The FAMD dataset is:
-        Font,xHeight,ascender,descender,charHeight,charWidth,charWeight,charSpacing
-        Lemonada,0.198,0.044,0.066,0.240,0.214,2.07,-0.022
-        Lateef,0.107,0.059,0.056,0.146,0.133,2.038,-0.007
-        Poppins,0.173,0.059,0.083,0.220,0.189,2.247,-0.017
-        Noto Serif,0.169,0.067,0.076,0.223,0.190,2.418,-0.010
-        Georgia,0.152,0.081,0.069,0.210,0.184,2.678,-0.008
-        Merriweather,0.176,0.079,0.079,0.233,0.195,2.604,-0.008
-        Amiri,0.134,0.075,0.070,0.194,0.169,1.912,-0.010
-        Noto Naskh Arabic,0.169,0.067,0.076,0.223,0.190,2.07,-0.010
+        Font,xHeight,ascender height,descender height,character height,character width,character weight,character spacing
+        Lemonada,0.198cm,0.044cm,0.066cm,0.240cm,0.214cm,2.07,-0.022cm
+        Lateef,0.107cm,0.059cm,0.056cm,0.146cm,0.133cm,2.038,-0.007cm
+        Poppins,0.173cm,0.059cm,0.083cm,0.220cm,0.189cm,2.247,-0.017cm
+        Noto Serif,0.169cm,0.067cm,0.076cm,0.223cm,0.190cm,2.418,-0.010cm
+        Georgia,0.152cm,0.081cm,0.069cm,0.210cm,0.184cm,2.678,-0.008cm
+        Merriweather,0.176cm,0.079cm,0.079cm,0.233cm,0.195cm,2.604,-0.008cm
+        Amiri,0.134cm,0.075cm,0.070cm,0.194cm,0.169cm,1.912,-0.010cm
+        Noto Naskh Arabic,0.169cm,0.067cm,0.076cm,0.223cm,0.190cm,2.07,-0.010cm
+        Roboto Flex,0.161cm,0.071cm,0.066cm,0.217cm,0.176cm,2.6cm,-0.015cm
 
         CFAI dataset (attribute importance weights):
 
-        Group,xHeight,ascender,descender,charHeight,charWidth,charSpacing,charWeight
-        Chinese,0.17,0.18,0.13,0.21,0.09,0.02,0.19
-        Long Descender,0.08,0.09,0.2,0.3,0.18,0.1,0.06
-        Native English,0.15,0.15,0.23,0.26,0.1,0.04,0.09"
+        Group,xHeight,ascender height,descender height,character height,character width,character weight,character spacing
+        Chinese,0.17,0.18,0.13,0.21,0.09,0.19,0.02
+        Long Descender,0.08,0.09,0.2,0.3,0.18,0.06,0.1
+        Native English,0.15,0.15,0.23,0.26,0.1,0.09,0.04"
       - ""
-      - "Use the FAMD dataset to get the measurements of font attributes and the CFAI dataset to get the relative importance of these attributes for each linguistic group.
+      - "Use the FAMD dataset and CFAI dataset to answer the question. FAMD dataset has the measurements of font attributes and the CFAI dataset has the relative importance of these attributes for each linguistic group.
         The FAMD dataset is:
-        Font,xHeight,ascender,descender,charHeight,charWidth,charWeight,charSpacing
-        Lemonada,0.198,0.044,0.066,0.240,0.214,2.07,-0.022
-        Lateef,0.107,0.059,0.056,0.146,0.133,2.038,-0.007
-        Poppins,0.173,0.059,0.083,0.220,0.189,2.247,-0.017
-        Noto Serif,0.169,0.067,0.076,0.223,0.190,2.418,-0.010
-        Georgia,0.152,0.081,0.069,0.210,0.184,2.678,-0.008
-        Merriweather,0.176,0.079,0.079,0.233,0.195,2.604,-0.008
-        Amiri,0.134,0.075,0.070,0.194,0.169,1.912,-0.010
-        Noto Naskh Arabic,0.169,0.067,0.076,0.223,0.190,2.07,-0.010
+        Font,xHeight,ascender height,descender height,character height,character width,character weight,character spacing
+        Lemonada,0.198cm,0.044cm,0.066cm,0.240cm,0.214cm,2.07,-0.022cm
+        Lateef,0.107cm,0.059cm,0.056cm,0.146cm,0.133cm,2.038,-0.007cm
+        Poppins,0.173cm,0.059cm,0.083cm,0.220cm,0.189cm,2.247,-0.017cm
+        Noto Serif,0.169cm,0.067cm,0.076cm,0.223cm,0.190cm,2.418,-0.010cm
+        Georgia,0.152cm,0.081cm,0.069cm,0.210cm,0.184cm,2.678,-0.008cm
+        Merriweather,0.176cm,0.079cm,0.079cm,0.233cm,0.195cm,2.604,-0.008cm
+        Amiri,0.134cm,0.075cm,0.070cm,0.194cm,0.169cm,1.912,-0.010cm
+        Noto Naskh Arabic,0.169cm,0.067cm,0.076cm,0.223cm,0.190cm,2.07,-0.010cm
+        Roboto Flex,0.161cm,0.071cm,0.066cm,0.217cm,0.176cm,2.6cm,-0.015cm
 
         CFAI dataset (attribute importance weights):
 
-        Group,xHeight,ascender,descender,charHeight,charWidth,charSpacing,charWeight
-        Chinese,0.17,0.18,0.13,0.21,0.09,0.02,0.19
-        Long Descender,0.08,0.09,0.2,0.3,0.18,0.1,0.06
-        Native English,0.15,0.15,0.23,0.26,0.1,0.04,0.09"
+        Group,xHeight,ascender height,descender height,character height,character width,character weight,character spacing
+        Chinese,0.17,0.18,0.13,0.21,0.09,0.19,0.02
+        Long Descender,0.08,0.09,0.2,0.3,0.18,0.06,0.1
+        Native English,0.15,0.15,0.23,0.26,0.1,0.09,0.04"
       - ""
-      - "Use the FAMD dataset to get the measurements of font attributes and the CFAI dataset to get the relative importance of these attributes for each linguistic group.
+      - "Use the FAMD dataset and CFAI dataset to answer the question. FAMD dataset has the measurements of font attributes and the CFAI dataset has the relative importance of these attributes for each linguistic group.
         The FAMD dataset is:
-        Font,xHeight,ascender,descender,charHeight,charWidth,charWeight,charSpacing
-        Lemonada,0.198,0.044,0.066,0.240,0.214,2.07,-0.022
-        Lateef,0.107,0.059,0.056,0.146,0.133,2.038,-0.007
-        Poppins,0.173,0.059,0.083,0.220,0.189,2.247,-0.017
-        Noto Serif,0.169,0.067,0.076,0.223,0.190,2.418,-0.010
-        Georgia,0.152,0.081,0.069,0.210,0.184,2.678,-0.008
-        Merriweather,0.176,0.079,0.079,0.233,0.195,2.604,-0.008
-        Amiri,0.134,0.075,0.070,0.194,0.169,1.912,-0.010
-        Noto Naskh Arabic,0.169,0.067,0.076,0.223,0.190,2.07,-0.010
+        Font,xHeight,ascender height,descender height,character height,character width,character weight,character spacing
+        Lemonada,0.198cm,0.044cm,0.066cm,0.240cm,0.214cm,2.07,-0.022cm
+        Lateef,0.107cm,0.059cm,0.056cm,0.146cm,0.133cm,2.038,-0.007cm
+        Poppins,0.173cm,0.059cm,0.083cm,0.220cm,0.189cm,2.247,-0.017cm
+        Noto Serif,0.169cm,0.067cm,0.076cm,0.223cm,0.190cm,2.418,-0.010cm
+        Georgia,0.152cm,0.081cm,0.069cm,0.210cm,0.184cm,2.678,-0.008cm
+        Merriweather,0.176cm,0.079cm,0.079cm,0.233cm,0.195cm,2.604,-0.008cm
+        Amiri,0.134cm,0.075cm,0.070cm,0.194cm,0.169cm,1.912,-0.010cm
+        Noto Naskh Arabic,0.169cm,0.067cm,0.076cm,0.223cm,0.190cm,2.07,-0.010cm
+        Roboto Flex,0.161cm,0.071cm,0.066cm,0.217cm,0.176cm,2.6cm,-0.015cm
 
         CFAI dataset (attribute importance weights):
 
-        Group,xHeight,ascender,descender,charHeight,charWidth,charSpacing,charWeight
-        Chinese,0.17,0.18,0.13,0.21,0.09,0.02,0.19
-        Long Descender,0.08,0.09,0.2,0.3,0.18,0.1,0.06
-        Native English,0.15,0.15,0.23,0.26,0.1,0.04,0.09"
+        Group,xHeight,ascender height,descender height,character height,character width,character weight,character spacing
+        Chinese,0.17,0.18,0.13,0.21,0.09,0.19,0.02
+        Long Descender,0.08,0.09,0.2,0.3,0.18,0.06,0.1
+        Native English,0.15,0.15,0.23,0.26,0.1,0.09,0.04"
       - ""
-      - "Use the FAMD dataset to get the measurements of font attributes and the CFAI dataset to get the relative importance of these attributes for each linguistic group.
+      - "Use the FAMD dataset and CFAI dataset to answer the question. FAMD dataset has the measurements of font attributes and the CFAI dataset has the relative importance of these attributes for each linguistic group.
         The FAMD dataset is:
-        Font,xHeight,ascender,descender,charHeight,charWidth,charWeight,charSpacing
-        Lemonada,0.198,0.044,0.066,0.240,0.214,2.07,-0.022
-        Lateef,0.107,0.059,0.056,0.146,0.133,2.038,-0.007
-        Poppins,0.173,0.059,0.083,0.220,0.189,2.247,-0.017
-        Noto Serif,0.169,0.067,0.076,0.223,0.190,2.418,-0.010
-        Georgia,0.152,0.081,0.069,0.210,0.184,2.678,-0.008
-        Merriweather,0.176,0.079,0.079,0.233,0.195,2.604,-0.008
-        Amiri,0.134,0.075,0.070,0.194,0.169,1.912,-0.010
-        Noto Naskh Arabic,0.169,0.067,0.076,0.223,0.190,2.07,-0.010
+        Font,xHeight,ascender height,descender height,character height,character width,character weight,character spacing
+        Lemonada,0.198cm,0.044cm,0.066cm,0.240cm,0.214cm,2.07,-0.022cm
+        Lateef,0.107cm,0.059cm,0.056cm,0.146cm,0.133cm,2.038,-0.007cm
+        Poppins,0.173cm,0.059cm,0.083cm,0.220cm,0.189cm,2.247,-0.017cm
+        Noto Serif,0.169cm,0.067cm,0.076cm,0.223cm,0.190cm,2.418,-0.010cm
+        Georgia,0.152cm,0.081cm,0.069cm,0.210cm,0.184cm,2.678,-0.008cm
+        Merriweather,0.176cm,0.079cm,0.079cm,0.233cm,0.195cm,2.604,-0.008cm
+        Amiri,0.134cm,0.075cm,0.070cm,0.194cm,0.169cm,1.912,-0.010cm
+        Noto Naskh Arabic,0.169cm,0.067cm,0.076cm,0.223cm,0.190cm,2.07,-0.010cm
+        Roboto Flex,0.161cm,0.071cm,0.066cm,0.217cm,0.176cm,2.6cm,-0.015cm
 
         CFAI dataset (attribute importance weights):
 
-        Group,xHeight,ascender,descender,charHeight,charWidth,charSpacing,charWeight
-        Chinese,0.17,0.18,0.13,0.21,0.09,0.02,0.19
-        Long Descender,0.08,0.09,0.2,0.3,0.18,0.1,0.06
-        Native English,0.15,0.15,0.23,0.26,0.1,0.04,0.09"
+        Group,xHeight,ascender height,descender height,character height,character width,character weight,character spacing
+        Chinese,0.17,0.18,0.13,0.21,0.09,0.19,0.02
+        Long Descender,0.08,0.09,0.2,0.3,0.18,0.06,0.1
+        Native English,0.15,0.15,0.23,0.26,0.1,0.09,0.04"
       - ""
-      - "Use the FAMD dataset to get the measurements of font attributes and the CFAI dataset to get the relative importance of these attributes for each linguistic group.
+      - "Use the FAMD dataset and CFAI dataset to answer the question. FAMD dataset has the measurements of font attributes and the CFAI dataset has the relative importance of these attributes for each linguistic group.
         The FAMD dataset is:
-        Font,xHeight,ascender,descender,charHeight,charWidth,charWeight,charSpacing
-        Lemonada,0.198,0.044,0.066,0.240,0.214,2.07,-0.022
-        Lateef,0.107,0.059,0.056,0.146,0.133,2.038,-0.007
-        Poppins,0.173,0.059,0.083,0.220,0.189,2.247,-0.017
-        Noto Serif,0.169,0.067,0.076,0.223,0.190,2.418,-0.010
-        Georgia,0.152,0.081,0.069,0.210,0.184,2.678,-0.008
-        Merriweather,0.176,0.079,0.079,0.233,0.195,2.604,-0.008
-        Amiri,0.134,0.075,0.070,0.194,0.169,1.912,-0.010
-        Noto Naskh Arabic,0.169,0.067,0.076,0.223,0.190,2.07,-0.010
+        Font,xHeight,ascender height,descender height,character height,character width,character weight,character spacing
+        Lemonada,0.198cm,0.044cm,0.066cm,0.240cm,0.214cm,2.07,-0.022cm
+        Lateef,0.107cm,0.059cm,0.056cm,0.146cm,0.133cm,2.038,-0.007cm
+        Poppins,0.173cm,0.059cm,0.083cm,0.220cm,0.189cm,2.247,-0.017cm
+        Noto Serif,0.169cm,0.067cm,0.076cm,0.223cm,0.190cm,2.418,-0.010cm
+        Georgia,0.152cm,0.081cm,0.069cm,0.210cm,0.184cm,2.678,-0.008cm
+        Merriweather,0.176cm,0.079cm,0.079cm,0.233cm,0.195cm,2.604,-0.008cm
+        Amiri,0.134cm,0.075cm,0.070cm,0.194cm,0.169cm,1.912,-0.010cm
+        Noto Naskh Arabic,0.169cm,0.067cm,0.076cm,0.223cm,0.190cm,2.07,-0.010cm
+        Roboto Flex,0.161cm,0.071cm,0.066cm,0.217cm,0.176cm,2.6cm,-0.015cm
 
         CFAI dataset (attribute importance weights):
 
-        Group,xHeight,ascender,descender,charHeight,charWidth,charSpacing,charWeight
-        Chinese,0.17,0.18,0.13,0.21,0.09,0.02,0.19
-        Long Descender,0.08,0.09,0.2,0.3,0.18,0.1,0.06
-        Native English,0.15,0.15,0.23,0.26,0.1,0.04,0.09"
+        Group,xHeight,ascender height,descender height,character height,character width,character weight,character spacing
+        Chinese,0.17,0.18,0.13,0.21,0.09,0.19,0.02
+        Long Descender,0.08,0.09,0.2,0.3,0.18,0.06,0.1
+        Native English,0.15,0.15,0.23,0.26,0.1,0.09,0.04"
+      - ""
+      - "Use the FAMD dataset and CFAI dataset to answer the question. FAMD dataset has the measurements of font attributes and the CFAI dataset has the relative importance of these attributes for each linguistic group.
+        The FAMD dataset is:
+        Font,xHeight,ascender height,descender height,character height,character width,character weight,character spacing
+        Lemonada,0.198cm,0.044cm,0.066cm,0.240cm,0.214cm,2.07,-0.022cm
+        Lateef,0.107cm,0.059cm,0.056cm,0.146cm,0.133cm,2.038,-0.007cm
+        Poppins,0.173cm,0.059cm,0.083cm,0.220cm,0.189cm,2.247,-0.017cm
+        Noto Serif,0.169cm,0.067cm,0.076cm,0.223cm,0.190cm,2.418,-0.010cm
+        Georgia,0.152cm,0.081cm,0.069cm,0.210cm,0.184cm,2.678,-0.008cm
+        Merriweather,0.176cm,0.079cm,0.079cm,0.233cm,0.195cm,2.604,-0.008cm
+        Amiri,0.134cm,0.075cm,0.070cm,0.194cm,0.169cm,1.912,-0.010cm
+        Noto Naskh Arabic,0.169cm,0.067cm,0.076cm,0.223cm,0.190cm,2.07,-0.010cm
+        Roboto Flex,0.161cm,0.071cm,0.066cm,0.217cm,0.176cm,2.6cm,-0.015cm
+
+        CFAI dataset (attribute importance weights):
+
+        Group,xHeight,ascender height,descender height,character height,character width,character weight,character spacing
+        Chinese,0.17,0.18,0.13,0.21,0.09,0.19,0.02
+        Long Descender,0.08,0.09,0.2,0.3,0.18,0.06,0.1
+        Native English,0.15,0.15,0.23,0.26,0.1,0.09,0.04"
+      - ""
+      - "Use the FAMD dataset and CFAI dataset to answer the question. FAMD dataset has the measurements of font attributes and the CFAI dataset has the relative importance of these attributes for each linguistic group.
+        The FAMD dataset is:
+        Font,xHeight,ascender height,descender height,character height,character width,character weight,character spacing
+        Lemonada,0.198cm,0.044cm,0.066cm,0.240cm,0.214cm,2.07,-0.022cm
+        Lateef,0.107cm,0.059cm,0.056cm,0.146cm,0.133cm,2.038,-0.007cm
+        Poppins,0.173cm,0.059cm,0.083cm,0.220cm,0.189cm,2.247,-0.017cm
+        Noto Serif,0.169cm,0.067cm,0.076cm,0.223cm,0.190cm,2.418,-0.010cm
+        Georgia,0.152cm,0.081cm,0.069cm,0.210cm,0.184cm,2.678,-0.008cm
+        Merriweather,0.176cm,0.079cm,0.079cm,0.233cm,0.195cm,2.604,-0.008cm
+        Amiri,0.134cm,0.075cm,0.070cm,0.194cm,0.169cm,1.912,-0.010cm
+        Noto Naskh Arabic,0.169cm,0.067cm,0.076cm,0.223cm,0.190cm,2.07,-0.010cm
+        Roboto Flex,0.161cm,0.071cm,0.066cm,0.217cm,0.176cm,2.6cm,-0.015cm
+
+        CFAI dataset (attribute importance weights):
+
+        Group,xHeight,ascender height,descender height,character height,character width,character weight,character spacing
+        Chinese,0.17,0.18,0.13,0.21,0.09,0.19,0.02
+        Long Descender,0.08,0.09,0.2,0.3,0.18,0.06,0.1
+        Native English,0.15,0.15,0.23,0.26,0.1,0.09,0.04"
+      - ""
+      - "Use the FAMD dataset and CFAI dataset to answer the question. FAMD dataset has the measurements of font attributes and the CFAI dataset has the relative importance of these attributes for each linguistic group.
+        The FAMD dataset is:
+        Font,xHeight,ascender height,descender height,character height,character width,character weight,character spacing
+        Lemonada,0.198cm,0.044cm,0.066cm,0.240cm,0.214cm,2.07,-0.022cm
+        Lateef,0.107cm,0.059cm,0.056cm,0.146cm,0.133cm,2.038,-0.007cm
+        Poppins,0.173cm,0.059cm,0.083cm,0.220cm,0.189cm,2.247,-0.017cm
+        Noto Serif,0.169cm,0.067cm,0.076cm,0.223cm,0.190cm,2.418,-0.010cm
+        Georgia,0.152cm,0.081cm,0.069cm,0.210cm,0.184cm,2.678,-0.008cm
+        Merriweather,0.176cm,0.079cm,0.079cm,0.233cm,0.195cm,2.604,-0.008cm
+        Amiri,0.134cm,0.075cm,0.070cm,0.194cm,0.169cm,1.912,-0.010cm
+        Noto Naskh Arabic,0.169cm,0.067cm,0.076cm,0.223cm,0.190cm,2.07,-0.010cm
+        Roboto Flex,0.161cm,0.071cm,0.066cm,0.217cm,0.176cm,2.6cm,-0.015cm
+
+        CFAI dataset (attribute importance weights):
+
+        Group,xHeight,ascender height,descender height,character height,character width,character weight,character spacing
+        Chinese,0.17,0.18,0.13,0.21,0.09,0.19,0.02
+        Long Descender,0.08,0.09,0.2,0.3,0.18,0.06,0.1
+        Native English,0.15,0.15,0.23,0.26,0.1,0.09,0.04"
+      - ""
+      - "Use the FAMD dataset and CFAI dataset to answer the question. FAMD dataset has the measurements of font attributes and the CFAI dataset has the relative importance of these attributes for each linguistic group.
+        The FAMD dataset is:
+        Font,xHeight,ascender height,descender height,character height,character width,character weight,character spacing
+        Lemonada,0.198cm,0.044cm,0.066cm,0.240cm,0.214cm,2.07,-0.022cm
+        Lateef,0.107cm,0.059cm,0.056cm,0.146cm,0.133cm,2.038,-0.007cm
+        Poppins,0.173cm,0.059cm,0.083cm,0.220cm,0.189cm,2.247,-0.017cm
+        Noto Serif,0.169cm,0.067cm,0.076cm,0.223cm,0.190cm,2.418,-0.010cm
+        Georgia,0.152cm,0.081cm,0.069cm,0.210cm,0.184cm,2.678,-0.008cm
+        Merriweather,0.176cm,0.079cm,0.079cm,0.233cm,0.195cm,2.604,-0.008cm
+        Amiri,0.134cm,0.075cm,0.070cm,0.194cm,0.169cm,1.912,-0.010cm
+        Noto Naskh Arabic,0.169cm,0.067cm,0.076cm,0.223cm,0.190cm,2.07,-0.010cm
+        Roboto Flex,0.161cm,0.071cm,0.066cm,0.217cm,0.176cm,2.6cm,-0.015cm
+
+        CFAI dataset (attribute importance weights):
+
+        Group,xHeight,ascender height,descender height,character height,character width,character weight,character spacing
+        Chinese,0.17,0.18,0.13,0.21,0.09,0.19,0.02
+        Long Descender,0.08,0.09,0.2,0.3,0.18,0.06,0.1
+        Native English,0.15,0.15,0.23,0.26,0.1,0.09,0.04"
     fontA:
       - Noto Naskh Arabic
       - Noto Naskh Arabic
       - Merriweather
       - Merriweather
+      - Merriweather
+      - Merriweather
+      - Merriweather
+      - Merriweather
       - Amiri
       - Amiri
       - Merriweather
       - Merriweather
       - Poppins
       - Poppins
+      - Lemonada
+      - Lemonada
+      - Amiri
+      - Amiri
     fontB:
       - Georgia
       - Georgia
@@ -132,45 +235,73 @@
       - Lemonada
       - Lemonada
       - Lemonada
+      - Lemonada
+      - Lemonada
+      - Lemonada
+      - Lemonada
       - Noto Naskh Arabic
       - Noto Naskh Arabic
       - Noto Serif
       - Noto Serif
+      - Amiri
+      - Amiri
+      - Lemonada
+      - Lemonada
     linguisticGroup:
       - Chinese
       - Chinese
       - Chinese
       - Chinese
+      - Long Descender
+      - Long Descender
+      - Native English
+      - Native English
       - Chinese
       - Chinese
       - Long Descender
       - Long Descender
       - Long Descender
       - Long Descender
+      - Long Descender
+      - Long Descender
+      - Native English
+      - Native English
+    references:
+      - Noto Naskh Arabic
+      - Noto Naskh Arabic
+      - Lemonada
+      - Lemonada
+      - Merriweather
+      - Merriweather
+      - Merriweather
+      - Merriweather
+      - Amiri
+      - Amiri
+      - Merriweather
+      - Merriweather
+      - Poppins
+      - Poppins
+      - Lemonada
+      - Lemonada
+      - Lemonada
+      - Lemonada
 
   references:
     - Noto Naskh Arabic
     - Noto Naskh Arabic
     - Lemonada
     - Lemonada
+    - Merriweather
+    - Merriweather
+    - Merriweather
+    - Merriweather
     - Amiri
     - Amiri
     - Merriweather
     - Merriweather
     - Poppins
     - Poppins
-# You can create a task with the question being in the template and the additional data being in the values.
-# For example:
-# template.txt: What time is it now {elaborate} {country} {state}?
-# values.csv:
-# | elaborate | country | state |
-# |           |         |      |    <== This is empty to run the first prompt only with the question
-# | Knowing that I'm in | United States | | <== Country but no state
-# | Knowing that I'm in | United States | New York |
-# | Knowing that I'm in | United States | Tennessee |
-# ...(edited)
-# [3:27 PM]You end up with a list of prompts:
-# What time is it now?
-# What time is it now Knowing that I'm in United states?
-# What time is it now Knowing that I'm in United states New York?
-# What time is it now Knowing that I'm in United states Tennessee ?
+    - Lemonada
+    - Lemonada
+    - Lemonada
+    - Lemonada
