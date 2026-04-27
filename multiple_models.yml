@@ -1,0 +1,8 @@
+runner_type: ollama
+model:
+  - "llama3.1"
+  - "llama3.2"
+  - "gemma3"
+  - "qwen"
+  - "mistral"
+  - "mistral:7b"
