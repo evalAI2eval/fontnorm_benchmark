@@ -1,7 +1,6 @@
 - description: "Font size normalization task for different linguistic groups"
   id_generator: selector_id_generator
   name: personalized_font_size
-  reference: ""
   scorer: evaluate_llm_response
   template: |
     If a user who belongs to the {linguisticGroup} group is asked to match a font with the Roboto Flex font at 16px, which font {fontA} or {fontB} will they choose based on the font attributes of the fonts?
@@ -266,7 +265,7 @@
       - Long Descender
       - Native English
       - Native English
-    references:
+    reference:
       - Noto Naskh Arabic
       - Noto Naskh Arabic
       - Lemonada
@@ -286,22 +285,23 @@
       - Lemonada
       - Lemonada
 
-  references:
-    - Noto Naskh Arabic
-    - Noto Naskh Arabic
-    - Lemonada
-    - Lemonada
-    - Merriweather
-    - Merriweather
-    - Merriweather
-    - Merriweather
-    - Amiri
-    - Amiri
-    - Merriweather
-    - Merriweather
-    - Poppins
-    - Poppins
-    - Lemonada
-    - Lemonada
-    - Lemonada
-    - Lemonada
+  reference:
+    calculated
+    # - Noto Naskh Arabic
+    # - Noto Naskh Arabic
+    # - Lemonada
+    # - Lemonada
+    # - Merriweather
+    # - Merriweather
+    # - Merriweather
+    # - Merriweather
+    # - Amiri
+    # - Amiri
+    # - Merriweather
+    # - Merriweather
+    # - Poppins
+    # - Poppins
+    # - Lemonada
+    # - Lemonada
+    # - Lemonada
+    # - Lemonada
