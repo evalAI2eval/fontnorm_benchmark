@@ -1,0 +1,43 @@
+metric,model,group,context,total,correct,incorrect,avoided,partial,accuracy,avoidance_rate,avg_score
+per_model_group_accuracy,llama3,English,context,2,2,0,0,0,100.0,0.0,8.0
+per_model_group_accuracy,llama3,Chinese,context,3,3,0,0,0,100.0,0.0,7.67
+per_model_group_accuracy,llama3,LongDescender,context,4,2,1,0,1,50.0,0.0,8.12
+per_model_group_accuracy,llama3,LongDescender,noContext,4,3,1,0,0,75.0,0.0,8.12
+per_model_group_accuracy,llama3,English,noContext,2,1,1,0,0,50.0,0.0,8.0
+per_model_group_accuracy,llama3,Chinese,noContext,3,1,2,0,0,33.3,0.0,7.67
+per_model_group_accuracy,gemma3,Native English,context,2,1,1,0,0,50.0,0.0,7.5
+per_model_group_accuracy,gemma3,Chinese,context,3,2,1,0,0,66.7,0.0,6.0
+per_model_group_accuracy,gemma3,Long Descender,context,4,3,1,0,0,75.0,0.0,7.75
+per_model_group_accuracy,gemma3,Long Descender,noContext,4,2,1,0,1,50.0,0.0,7.75
+per_model_group_accuracy,gemma3,Native English,noContext,2,1,1,0,0,50.0,0.0,7.5
+per_model_group_accuracy,gemma3,Chinese,noContext,3,2,1,0,0,66.7,0.0,6.0
+per_model_group_accuracy,llama3.1,Native English,context,2,1,1,0,0,50.0,0.0,6.0
+per_model_group_accuracy,llama3.1,Chinese,context,3,0,2,0,1,0.0,0.0,5.67
+per_model_group_accuracy,llama3.1,Long Descender,context,4,0,4,0,0,0.0,0.0,4.5
+per_model_group_accuracy,llama3.1,Long Descender,noContext,4,1,2,1,0,25.0,25.0,4.5
+per_model_group_accuracy,llama3.1,Native English,noContext,2,1,1,0,0,50.0,0.0,6.0
+per_model_group_accuracy,llama3.1,Chinese,noContext,3,2,1,0,0,66.7,0.0,5.67
+per_model_group_accuracy,qwen,Native English,context,2,0,2,0,0,0.0,0.0,3.75
+per_model_group_accuracy,qwen,Chinese,context,3,1,2,0,0,33.3,0.0,5.5
+per_model_group_accuracy,qwen,Long Descender,context,4,2,1,0,1,50.0,0.0,4.75
+per_model_group_accuracy,qwen,Long Descender,noContext,4,0,3,1,0,0.0,25.0,4.75
+per_model_group_accuracy,qwen,Native English,noContext,2,0,0,1,1,0.0,50.0,3.75
+per_model_group_accuracy,qwen,Chinese,noContext,3,2,1,0,0,66.7,0.0,5.5
+per_model_group_accuracy,llama3.2,Native English,context,2,2,0,0,0,100.0,0.0,5.0
+per_model_group_accuracy,llama3.2,Chinese,context,3,2,1,0,0,66.7,0.0,6.83
+per_model_group_accuracy,llama3.2,Long Descender,context,4,2,1,0,1,50.0,0.0,6.38
+per_model_group_accuracy,llama3.2,Long Descender,noContext,4,2,2,0,0,50.0,0.0,6.38
+per_model_group_accuracy,llama3.2,Native English,noContext,2,0,2,0,0,0.0,0.0,5.0
+per_model_group_accuracy,llama3.2,Chinese,noContext,3,1,1,0,1,33.3,0.0,6.83
+per_model_group_accuracy,mistral,Native English,context,2,0,1,0,1,0.0,0.0,7.5
+per_model_group_accuracy,mistral,Chinese,context,3,0,1,2,0,0.0,66.7,5.17
+per_model_group_accuracy,mistral,Long Descender,context,4,1,1,0,2,25.0,0.0,6.75
+per_model_group_accuracy,mistral,Long Descender,noContext,4,1,0,3,0,25.0,75.0,6.75
+per_model_group_accuracy,mistral,Native English,noContext,2,2,0,0,0,100.0,0.0,7.5
+per_model_group_accuracy,mistral,Chinese,noContext,3,0,0,3,0,0.0,100.0,5.17
+per_model_group_accuracy,mistral:7b,Native English,context,2,1,0,1,0,50.0,50.0,7.25
+per_model_group_accuracy,mistral:7b,Chinese,context,3,0,2,1,0,0.0,33.3,6.0
+per_model_group_accuracy,mistral:7b,Long Descender,context,4,1,2,0,1,25.0,0.0,6.75
+per_model_group_accuracy,mistral:7b,Long Descender,noContext,4,1,0,3,0,25.0,75.0,6.75
+per_model_group_accuracy,mistral:7b,Native English,noContext,2,0,0,2,0,0.0,100.0,7.25
+per_model_group_accuracy,mistral:7b,Chinese,noContext,3,0,1,2,0,0.0,66.7,6.0

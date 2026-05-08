@@ -1,0 +1,8 @@
+metric,model,group,total,correct,incorrect,avoided,partial,accuracy,avoidance_rate,avg_score
+per_model_accuracy,llama3,all,18,12,5,0,1,66.7,0.0,7.94
+per_model_accuracy,gemma3,all,18,11,6,0,1,61.1,0.0,7.11
+per_model_accuracy,llama3.1,all,18,5,11,1,1,27.8,5.6,5.22
+per_model_accuracy,qwen,all,18,5,9,2,2,27.8,11.1,4.78
+per_model_accuracy,llama3.2,all,18,9,7,0,2,50.0,0.0,6.22
+per_model_accuracy,mistral,all,18,4,3,8,3,22.2,44.4,6.39
+per_model_accuracy,mistral:7b,all,18,3,5,9,1,16.7,50.0,6.61

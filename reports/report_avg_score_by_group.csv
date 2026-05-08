@@ -1,0 +1,6 @@
+metric,model,group,avg_score
+avg_score_by_group,all,English,8.0
+avg_score_by_group,all,Chinese,6.12
+avg_score_by_group,all,LongDescender,8.12
+avg_score_by_group,all,Native English,6.17
+avg_score_by_group,all,Long Descender,6.15
