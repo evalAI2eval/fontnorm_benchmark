@@ -10,6 +10,13 @@ It will be evaluated on its ability to understand user's perception of size with
 
 Having the LLM answer the question without datasets will help us understand if the LLM can interpret the differences in font attributes among different fonts and if it can understand the effect of script differences on a user's perception.
 
+## Requirements
+
+Download the benchtools library and use it as CLI, if benchtools is updated then do:
+
+`git pull`
+`pip install .`
+
 _How to run?_
 
 `benchtool run -r ollama -m llama3 .`
