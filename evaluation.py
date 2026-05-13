@@ -59,6 +59,12 @@ for row in evaluation_df.itertuples():
     if match_context:
         context = match_context.group(1)
 
+    match = re.search(r"^[^_]+_([^_]+)_([^_]+)_", prompt_id)
+    if match:
+        fontA = match.group(1)
+
+        fontB = match.group(2)
+
     if model not in model_context_group_stats:
         model_context_group_stats[model] = {}
     if context not in model_context_group_stats[model]:
@@ -72,8 +78,7 @@ for row in evaluation_df.itertuples():
     if model not in model_context_stats:
         model_context_stats[model] = {}
     if context not in model_context_stats[model]:
-        model_context_stats[model][context] =  {"total": 0, "correct": 0, "incorrect": 0, "avoided": 0, "partial": 0}
-
+        model_context_stats[model][context] =  {"total": 0, "correct": 0, "incorrect": 0, "avoided": 0, "partial": 0, "context_score": 0, "non_context_score": 0, "context_count": 0, "non_context_count": 0}
     model_context_group_stats[model][context][group]["total"] += 1
     model_stats[model]["total"] += 1
     model_context_stats[model][context]["total"] += 1
@@ -93,6 +98,15 @@ for row in evaluation_df.itertuples():
         model_context_group_stats[model][context][group]["partial"] += 1
         model_stats[model]["partial"] += 1
         model_context_stats[model][context]["partial"] += 1
+        print(f"Partial answer for model {model}, context {context}, group {group}, fontA {fontA}, fontB {fontB}, score {score}")
+    if context == "context":
+        # print(f"Adding score {score} to {context} fontA: {fontA}, fontB: {fontB} for model {model}")
+        model_context_stats[model][context]["context_score"] += score
+        model_context_stats[model][context]["context_count"] += 1
+    elif context == "noContext":
+        # print(f"Adding score {score} to {context} fontA: {fontA}, fontB: {fontB} for model {model}")
+        model_context_stats[model][context]["non_context_score"] += score
+        model_context_stats[model][context]["non_context_count"] += 1
 
 
 total_tasks = len(results)
@@ -171,26 +185,46 @@ print(f"\n{'='*50}")
 print("ACCURACY BY CONTEXT AND MODEL")
 print("=" * 50)
 model_context_rows = []
+
 for model, contexts in model_context_stats.items():
     print(f"\n{model}")
+    context_effect = 0
     for context, stats in contexts.items():
         accuracy = stats["correct"] / stats["total"] * 100
-        avg_score = sum(scores_by_model[model]) / len(scores_by_model[model])
+
+        context_mean = stats["context_score"] / (stats["context_count"] if stats["context_count"] > 0 else 1)
+
+        non_context_mean = stats["non_context_score"] / (stats["non_context_count"] if stats["non_context_count"] > 0 else 1)
+
         print(f"  {context}: {stats['correct']}/{stats['total']} ({accuracy:.1f}%)")
 
+        if context == "context":
+            print(f"  Context score: {stats['context_score']}, "
+                  f"Mean: {context_mean:.2f}")
+            if(context_effect == 0):
+                context_effect = context_mean
+            print(f"  Context effect without non context: {context_effect:.2f}")
+        elif context == "noContext":
+            print(f"  Non Context score: {stats['non_context_score']}, "
+                  f"Mean: {non_context_mean:.2f}")
+            if(context_effect != 0):
+                context_effect = context_effect - non_context_mean
+                print(f"  Context effect: {context_effect:.2f}")
+
         model_context_rows.append({
-            "metric":      "per_model_context_accuracy",
-            "model":       model,
-            "group":       "all",
-            "context":     context,
-            "total":       stats["total"],
-            "correct":     stats["correct"],
-            "incorrect":   stats["incorrect"],
-            "avoided":     stats["avoided"],
-            "partial":     stats["partial"],
-            "accuracy":    round(accuracy, 1),
+            "metric": "per_model_context_accuracy",
+            "model": model,
+            "group": "all",
+            "context": context,
+            "total": stats["total"],
+            "correct": stats["correct"],
+            "incorrect": stats["incorrect"],
+            "avoided": stats["avoided"],
+            "partial": stats["partial"],
+            "correct_rate": round(accuracy, 1),
+            "incorrect_rate": round(stats["incorrect"] / stats["total"] * 100, 1),
+            "partial_rate": round(stats["partial"] / stats["total"] * 100, 1),
             "avoidance_rate": round(stats["avoided"] / stats["total"] * 100, 1),
-            "avg_score":   round(avg_score, 2),
         })
 model_context_df = pd.DataFrame(model_context_rows)
 model_context_df.to_csv("reports/report_by_model_context.csv",index=False)
